@@ -1,0 +1,54 @@
+.logo {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+.logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, #fff8 50%, transparent 62%);
+  transform: translateX(-120%);
+  mix-blend-mode: screen;
+}
+.season-effects { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.season-effects i { position: absolute; top: -14px; left: var(--x); width: var(--size); height: var(--size); border-radius: 50%; }
+main[data-season] { position: relative; isolation: isolate; }
+main[data-season] > .season-effects { z-index: -1; }
+main[data-season="winter"] {
+  background: radial-gradient(ellipse at 80% 9%, #233d5266, transparent 45%), var(--bg);
+}
+main[data-season="summer"] {
+  background: radial-gradient(ellipse at 80% 9%, #75471f55, transparent 45%), var(--bg);
+}
+main[data-season="winter"] .hero .season-effects {
+  background: radial-gradient(ellipse at 85% 0%, #bee7ff35, transparent 62%);
+}
+main[data-season="summer"] .hero .season-effects {
+  background: radial-gradient(ellipse at 80% 0%, #ffbb5b50, transparent 60%);
+}
+.hero-copy, .hero-controls { z-index: 1; }
+.hero-copy { position: relative; }
+main[data-season="winter"] .season-effects i { background: #e2f5ff; box-shadow: 0 0 9px #a5daff; }
+main[data-season="summer"] .season-effects i { background: #ffe4a0; box-shadow: 0 0 14px 3px #ffb254; }
+.settings-group { margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--edge); border-radius: 15px; }
+.settings-group legend { padding: 0 7px; font-weight: 750; }
+.settings-group p { color: var(--muted); }
+.settings-group .glass[aria-pressed="true"] { color: var(--accent); border-color: #d8fd8480; }
+@keyframes logo-sweep { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+@keyframes logo-reveal { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes seasonal-drift {
+  0% { transform: translate(0, calc(var(--distance) * var(--reverse))); opacity: 0; }
+  18%, 72% { opacity: .55; }
+  100% { transform: translate(var(--drift), calc(var(--distance) * (1 - var(--reverse)))); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo { animation: logo-reveal .45s ease-out both; }
+  .logo::after { animation: logo-sweep .95s .18s ease-out both; }
+  .logo:is(:hover,:focus-visible)::after { animation: logo-sweep .85s ease-out infinite; }
+  .season-effects { --distance: 83vh; --reverse: 0; }
+  .hero .season-effects { --distance: clamp(440px, 62vw, 680px); }
+  main[data-season="summer"] .season-effects { --reverse: 1; }
+  .season-effects i { animation: seasonal-drift var(--duration) var(--delay) linear infinite; }
+}

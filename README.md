@@ -1,0 +1,1 @@
+Personal GitHub Pages edition. Extract and upload these files to your Pages publishing folder. Your TMDB API key is visible to visitors.

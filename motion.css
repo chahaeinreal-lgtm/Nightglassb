@@ -1,0 +1,86 @@
+:root {
+  --motion-quick: 150ms;
+  --motion-ui: 260ms;
+  --motion-scene: 480ms;
+  --motion-ease: cubic-bezier(.22, .72, .24, 1);
+}
+
+@keyframes nightglass-rise {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nightglass-scene {
+  from { opacity: .25; scale: 1.025; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes nightglass-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main.enter > :not(.season-effects),
+  .detail-banner > div,
+  .watch-page > :not(.screen),
+  .state {
+    animation: nightglass-rise var(--motion-ui) var(--motion-ease) both;
+  }
+
+  .hero { isolation: isolate; overflow: hidden; }
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: inherit;
+    animation: nightglass-scene var(--motion-scene) var(--motion-ease) both;
+  }
+  .hero-copy { animation: nightglass-rise 340ms var(--motion-ease) both; }
+  .hero-controls span { animation: nightglass-fade var(--motion-ui) ease-out both; }
+
+  .row-head, .episode, .card {
+    animation: nightglass-rise var(--motion-ui) var(--motion-ease) both;
+  }
+  .card:nth-child(5n + 2), .episode:nth-child(5n + 2) { animation-delay: 28ms; }
+  .card:nth-child(5n + 3), .episode:nth-child(5n + 3) { animation-delay: 56ms; }
+  .card:nth-child(5n + 4), .episode:nth-child(5n + 4) { animation-delay: 84ms; }
+  .card:nth-child(5n + 5), .episode:nth-child(5n + 5) { animation-delay: 112ms; }
+  .card { animation-fill-mode: backwards; }
+  .art img { transition: transform var(--motion-scene) var(--motion-ease); }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .art img, .episode:hover .art img { transform: scale(1.055); }
+    .profile:hover { transform: translateY(-2px); }
+  }
+  .card:focus-within .art img { transform: scale(1.045); }
+
+  .glass, .profile, #search, .episode, .select select {
+    transition: background-color var(--motion-quick), border-color var(--motion-quick),
+      box-shadow var(--motion-quick), transform var(--motion-quick) var(--motion-ease);
+  }
+  .glass:active, .profile:active { transform: scale(.96); }
+  .glass[aria-pressed="true"] { border-color: #d8fd8480; }
+  #search:focus-within { border-color: #d8fd8499; box-shadow: 0 0 0 4px #d8fd8412; }
+  .episode:hover { background-color: #ffffff08; }
+
+  nav a { position: relative; transition: color var(--motion-quick); }
+  nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale var(--motion-ui) var(--motion-ease);
+  }
+  nav a:hover::after, nav a:focus-visible::after, nav [aria-current]::after { scale: 1 1; }
+  .screen iframe { animation: nightglass-fade var(--motion-scene) ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: inherit; }
+  .hero { isolation: isolate; overflow: hidden; }
+}
